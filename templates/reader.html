@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a href="/index">首页</a>
+        <a href="/book">图书管理</a>
+        <a href="/reader">读者管理</a>
+        <a href="/borrow">借阅管理</a>
+    </div>
+    <h2>读者管理 - 添加读者</h2>
+    <form method="post">
+        <input placeholder="读者姓名" name="name" required>
+        <input placeholder="联系电话" name="phone" required>
+        <button type="submit">新增读者</button>
+    </form>
+    <h2>读者列表</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>姓名</th>
+            <th>电话</th>
+            <th>操作</th>
+        </tr>
+        {% for r in readers %}
+        <tr>
+            <td>{{ r[0] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td><a href="/del_reader/{{r[0]}}"><button class="del">删除</button></a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

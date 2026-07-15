@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a href="/index">首页</a>
+        <a href="/book">图书管理</a>
+        <a href="/reader">读者管理</a>
+        <a href="/borrow">借阅管理</a>
+    </div>
+    <h2>图书借阅</h2>
+    <form method="post">
+        <select name="book_id" required>
+            <option value="">选择可借图书</option>
+            {% for b in books %}
+            <option value="{{b[0]}}">{{b[1]}} (库存{{b[3]}})</option>
+            {% endfor %}
+        </select>
+        <select name="reader_id" required>
+            <option value="">选择读者</option>
+            {% for r in readers %}
+            <option value="{{r[0]}}">{{r[1]}}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">办理借阅</button>
+    </form>
+    <h2>全部借阅记录</h2>
+    <table>
+        <tr>
+            <th>记录ID</th>
+            <th>图书</th>
+            <th>借阅人</th>
+            <th>借出时间</th>
+            <th>归还时间</th>
+            <th>操作</th>
+        </tr>
+        {% for rec in records %}
+        <tr>
+            <td>{{ rec[0] }}</td>
+            <td>{{ rec[1] }}</td>
+            <td>{{ rec[2] }}</td>
+            <td>{{ rec[3] }}</td>
+            <td>{{ rec[4] if rec[4] else "未归还" }}</td>
+            <td>
+                {% if not rec[4] %}
+                <a href="/back/{{rec[0]}}"><button class="btn-back">归还</button></a>
+                {% else %}
+                已归还
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>
