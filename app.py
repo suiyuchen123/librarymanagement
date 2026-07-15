@@ -136,6 +136,6 @@ def back(borrow_id):
 
 # 底部兼容Python3.14，端口改为5001避免占用
 if __name__ == "__main__":
-    import sys
-    sys.stdout.reconfigure(line_buffering=True)
-    app.run(host="127.0.0.1", port=5001, debug=False)
+    import os
+    p = int(os.getenv("PORT", 5000))
+    app.run(host="0.0.0.0", port=p)
